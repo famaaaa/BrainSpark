@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrainSpark - Science Challenge</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1efff;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+        }
+
+        h1 {
+            color: #5142c5;
+        }
+
+        .question-card {
+            background: #f7f6ff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 12px;
+            text-align: left;
+        }
+
+        .option {
+            display: block;
+            background: white;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 1px solid #ddd;
+        }
+
+        .option:hover {
+            background: #eae7ff;
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        button {
+            background: #5142c5;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #372b98;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🧠 BrainSpark Science Challenge</h1>
+
+    <h2>Welcome, {{ name }}!</h2>
+
+    <p>Answer all five questions and earn XP points!</p>
+
+    <form action="/result" method="POST">
+
+        <input type="hidden" name="name" value="{{ name }}">
+
+        {% for q in questions %}
+
+        {% set q_index = loop.index0 %}
+
+        <div class="question-card">
+
+            <h3>Question {{ loop.index }}</h3>
+
+            <p>{{ q.question }}</p>
+
+            {% for option in q.options %}
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="question{{ q_index }}"
+                    value="{{ option }}"
+                    required
+                >
+
+                {{ option }}
+
+            </label>
+
+            {% endfor %}
+
+            <input
+                type="hidden"
+                name="answer{{ q_index }}"
+                value="{{ q.answer }}"
+            >
+
+        </div>
+
+        {% endfor %}
+
+        <p>⭐ Each correct answer = 10 XP</p>
+
+        <button type="submit">
+            Submit Answers 🚀
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
