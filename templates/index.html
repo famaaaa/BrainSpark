@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrainSpark - Learn and Play</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1efff;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 70px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 18px;
+        }
+
+        h1 {
+            color: #5142c5;
+            font-size: 36px;
+        }
+
+        p {
+            color: #555;
+            font-size: 17px;
+        }
+
+        input {
+            padding: 13px;
+            width: 80%;
+            max-width: 350px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            margin: 15px 0;
+        }
+
+        button {
+            background: #5142c5;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #372b98;
+        }
+
+        .leaderboard-link {
+            display: inline-block;
+            background: #5142c5;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 9px;
+            text-decoration: none;
+            margin-top: 15px;
+        }
+
+        .leaderboard-link:hover {
+            background: #372b98;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🧠 BrainSpark</h1>
+
+        <h2>Welcome to the Science Challenge!</h2>
+
+        <p>
+            Learn new things, answer exciting questions,
+            earn XP points and become a Science Champion!
+        </p>
+
+        <form action="/quiz" method="POST">
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Enter your name"
+                required
+            >
+
+            <br>
+
+            <button type="submit">
+                Start Learning 🚀
+            </button>
+
+        </form>
+
+        <p>Want to see the top students?</p>
+
+        <a href="/leaderboard" class="leaderboard-link">
+            🏆 View Leaderboard
+        </a>
+
+    </div>
+
+</body>
+</html>
