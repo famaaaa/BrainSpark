@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrainSpark - Leaderboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1efff;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+        }
+
+        h1 {
+            color: #5142c5;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #5142c5;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f7f6ff;
+        }
+
+        .rank {
+            font-weight: bold;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 25px;
+            background: #5142c5;
+            color: white;
+            padding: 13px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🏆 BrainSpark Leaderboard</h1>
+
+    <p>See who is leading the Science Challenge!</p>
+
+    <table>
+        <tr>
+            <th>Rank</th>
+            <th>Student Name</th>
+            <th>XP Points</th>
+        </tr>
+
+        {% for student in students %}
+
+        <tr>
+            <td class="rank">
+                {% if loop.index == 1 %}
+                    🥇
+                {% elif loop.index == 2 %}
+                    🥈
+                {% elif loop.index == 3 %}
+                    🥉
+                {% else %}
+                    {{ loop.index }}
+                {% endif %}
+            </td>
+
+            <td>{{ student.name }}</td>
+
+            <td>{{ student.score }} XP</td>
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="3">No students have completed a quiz yet.</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <a href="/">Back to Home</a>
+
+</div>
+
+</body>
+</html>
