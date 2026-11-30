@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrainSpark - Quiz Result</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1efff;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .result-box {
+            background: white;
+            max-width: 550px;
+            margin: 50px auto;
+            padding: 35px;
+            border-radius: 18px;
+        }
+
+        h1 {
+            color: #5142c5;
+        }
+
+        .score {
+            font-size: 30px;
+            color: #5142c5;
+            font-weight: bold;
+        }
+
+        .badge {
+            font-size: 22px;
+            margin: 20px;
+        }
+
+        a {
+            display: inline-block;
+            background: #5142c5;
+            color: white;
+            padding: 13px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="result-box">
+
+        <h1>🎉 BrainSpark Results</h1>
+
+        <h2>Well done, {{ name }}!</h2>
+
+        <p>Your quiz has been completed.</p>
+
+        <p>Your Score:</p>
+
+        <div class="score">{{ score }} / 50 XP</div>
+
+        <h3>Your Achievement</h3>
+
+        <div class="badge">{{ badge }}</div>
+
+        <p>Keep learning and keep shining! 🌟</p>
+
+        <a href="/">Play Again</a>
+
+    </div>
+</body>
+</html>
